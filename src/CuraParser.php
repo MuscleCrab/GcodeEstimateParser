@@ -26,7 +26,7 @@ class CuraParser implements ParserInterface {
             while (!feof($file_handle)) {
                 $line = fgets($file_handle);
                 if (preg_match(self::TIME_PATTERN, $line, $matches)){
-                    $result['print_time'] = $matches[1];
+                    $result['print_time'] = $matches[1] / 60;
                 }elseif(preg_match(self::FILAMENT_PATTERN, $line, $matches)){
                     $result['filament_used'] = (float) $matches[1];
                 }
